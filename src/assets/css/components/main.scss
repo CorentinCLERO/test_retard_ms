@@ -1,0 +1,66 @@
+// Contenu principal — styles légers, scoped
+#app-container {
+  .main-content {
+    width: 100%;
+    max-width: 920px;
+    margin: 1.5rem auto 2rem;
+    padding: 1.25rem 1.25rem 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    background: rgba(18, 18, 18, 0.5);
+
+    h2 {
+      margin-bottom: 0.5rem;
+      color: var(--texte-principal);
+      font-size: clamp(1.2rem, 2.5vw, 1.75rem);
+    }
+
+    p {
+      color: var(--texte-secondaire);
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    // Bouton primaire — respecte ta var --button-color, compatible Bootstrap
+    .btn-primary,
+    button.btn-primary {
+      background: var(--button-color);
+      border-color: var(--button-color);
+      color: #1a1c23;
+      font-weight: 700;
+      border-radius: 10px;
+      padding: 0.6rem 1rem;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+
+      &:hover,
+      &:focus-visible {
+        transform: translateY(-1px);
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+      }
+    }
+  }
+}
+
+// Petites règles responsives
+@media (max-width: 768px) {
+  #app-container {
+    .main-content {
+      margin: 1rem auto 1.5rem;
+      padding: 1rem;
+      border-radius: 10px;
+    }
+  }
+}
+@media (max-width: 480px) {
+  #app-container {
+    .main-content {
+      margin: 0.75rem auto 1rem;
+      padding: 0.75rem;
+      border-radius: 8px;
+
+      h2 {
+        font-size: clamp(1.1rem, 4vw, 1.5rem);
+      }
+    }
+  }
+}
